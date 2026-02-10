@@ -1,0 +1,503 @@
+/* ============================================
+   VARIABLES ET RESET
+   ============================================ */
+:root {
+    --rose-deep: #a4133c;
+    --rose-warm: #c9184a;
+    --rose-soft: #ff758f;
+    --rose-light: #ffccd5;
+    --rose-pale: #fff0f3;
+    --cream: #fdf8f4;
+    --text-dark: #2b2b2b;
+    --text-soft: #5a3e46;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a8;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ============================================
+   PARTICULES FLOTTANTES
+   ============================================ */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    opacity: 0;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    font-size: 1rem;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.5);
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) rotate(360deg) scale(1);
+    }
+}
+
+/* ============================================
+   SCÈNES (structure commune)
+   ============================================ */
+.scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+    z-index: 1;
+    padding: 20px;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.2s ease, visibility 0s linear 0s;
+}
+
+/* ============================================
+   PHASE 1 : INTRODUCTION POÉTIQUE
+   ============================================ */
+#intro {
+    background: linear-gradient(
+        160deg,
+        var(--cream) 0%,
+        var(--rose-pale) 50%,
+        var(--rose-light) 100%
+    );
+}
+
+.intro-content {
+    max-width: 600px;
+    text-align: center;
+}
+
+.intro-content .line {
+    font-size: 1.3rem;
+    line-height: 2;
+    color: var(--text-soft);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+    font-style: italic;
+}
+
+.intro-content .line.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   PHASE 2 : CONFESSION
+   ============================================ */
+#confession {
+    background: linear-gradient(
+        160deg,
+        var(--rose-pale) 0%,
+        var(--rose-light) 40%,
+        var(--rose-soft) 100%
+    );
+}
+
+.confession-content {
+    max-width: 600px;
+    text-align: center;
+}
+
+.confession-content .line {
+    font-size: 1.3rem;
+    line-height: 2;
+    color: var(--text-dark);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+    font-style: italic;
+}
+
+.confession-content .line.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   BOUTON "CONTINUER"
+   ============================================ */
+.btn-continue {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 40px;
+    border: 2px solid var(--rose-warm);
+    background: transparent;
+    color: var(--rose-warm);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: background 0.4s ease, color 0.4s ease, transform 0.3s ease;
+}
+
+.btn-continue:hover {
+    background: var(--rose-warm);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ============================================
+   PHASE 3 : LA QUESTION
+   ============================================ */
+#question {
+    background: linear-gradient(
+        160deg,
+        var(--rose-pale) 0%,
+        var(--cream) 100%
+    );
+}
+
+.question-content {
+    max-width: 550px;
+    text-align: center;
+    position: relative;
+}
+
+.name-title {
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: var(--rose-deep);
+    letter-spacing: 0.08em;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.name-title.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.the-question {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.2s ease 0.5s, transform 1.2s ease 0.5s;
+}
+
+.the-question.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   BOUTONS OUI / NON
+   ============================================ */
+.buttons-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    min-height: 80px;
+    position: relative;
+    opacity: 0;
+    transition: opacity 1s ease 1s;
+}
+
+.buttons-wrapper.visible {
+    opacity: 1;
+}
+
+.btn-yes {
+    padding: 16px 50px;
+    font-size: 1.2rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--rose-warm);
+    color: white;
+    border: none;
+    border-radius: 35px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    box-shadow: 0 4px 20px rgba(201, 24, 74, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 30px rgba(201, 24, 74, 0.5);
+    background: var(--rose-deep);
+}
+
+/* Animation subtile pulsation du bouton OUI */
+.btn-yes {
+    animation: pulseYes 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseYes {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+.btn-yes:hover {
+    animation: none;
+    transform: scale(1.08);
+}
+
+.btn-no {
+    padding: 14px 40px;
+    font-size: 1rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--rose-light);
+    color: var(--text-soft);
+    border: none;
+    border-radius: 35px;
+    cursor: pointer;
+    transition: transform 0.4s ease, left 0.4s ease, top 0.4s ease;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+/* ============================================
+   MESSAGE DU BOUTON NON
+   ============================================ */
+.no-message {
+    margin-top: 25px;
+    font-size: 1rem;
+    color: var(--rose-warm);
+    font-style: italic;
+    min-height: 1.5em;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.no-message.visible {
+    opacity: 1;
+}
+
+/* ============================================
+   PHASE 4 : LETTRE D'AMOUR
+   ============================================ */
+#loveletter {
+    background: linear-gradient(
+        160deg,
+        var(--cream) 0%,
+        var(--rose-pale) 30%,
+        var(--cream) 100%
+    );
+    overflow-y: auto;
+}
+
+.letter-content {
+    max-width: 650px;
+    width: 100%;
+    padding: 20px;
+}
+
+.letter-paper {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 4px;
+    box-shadow:
+        0 2px 30px rgba(164, 19, 60, 0.08),
+        0 0 0 1px rgba(164, 19, 60, 0.04);
+    position: relative;
+}
+
+.letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-light));
+    border-radius: 0 0 2px 2px;
+}
+
+.letter-greeting {
+    font-size: 1.4rem;
+    color: var(--rose-deep);
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.letter-greeting.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-body {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text-soft);
+    margin-bottom: 20px;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.letter-body.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-closing {
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    margin-top: 35px;
+    font-style: italic;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.letter-closing.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-signature {
+    font-size: 1.2rem;
+    color: var(--rose-deep);
+    margin-top: 15px;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.letter-signature.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   EXPLOSION DE COEURS (après le OUI)
+   ============================================ */
+.heart-burst {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 100;
+    animation: burstHeart 2s ease-out forwards;
+}
+
+@keyframes burstHeart {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(720deg);
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 600px) {
+    .intro-content .line,
+    .confession-content .line {
+        font-size: 1.1rem;
+        line-height: 1.9;
+    }
+
+    .name-title {
+        font-size: 1.3rem;
+    }
+
+    .the-question {
+        font-size: 1.2rem;
+    }
+
+    .btn-yes {
+        padding: 14px 35px;
+        font-size: 1.05rem;
+    }
+
+    .btn-no {
+        padding: 12px 28px;
+        font-size: 0.9rem;
+    }
+
+    .letter-paper {
+        padding: 30px 25px;
+    }
+
+    .letter-greeting {
+        font-size: 1.2rem;
+    }
+
+    .letter-body {
+        font-size: 0.95rem;
+    }
+
+    .buttons-wrapper {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .intro-content .line,
+    .confession-content .line {
+        font-size: 1rem;
+    }
+
+    .name-title {
+        font-size: 1.1rem;
+    }
+
+    .the-question {
+        font-size: 1.05rem;
+    }
+}
